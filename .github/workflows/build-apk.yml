@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -o Achievement_HQ_Android_Project.zip -d project
+          unzip -o Achievement_HQ_2.2_Android_Project.zip -d project
 
       - name: Fix Java and Kotlin compatibility
         working-directory: project
