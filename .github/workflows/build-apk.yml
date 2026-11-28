@@ -29,6 +29,27 @@ jobs:
         run: |
           unzip -o Achievement_HQ_Android_Project.zip -d project
 
+      - name: Fix Java and Kotlin compatibility
+        working-directory: project
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/build.gradle.kts")
+          s = p.read_text()
+          marker = '    buildFeatures { compose = true }'
+          replacement = """    compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+              buildFeatures { compose = true }"""
+          if marker not in s:
+              raise SystemExit("Could not find buildFeatures configuration")
+          p.write_text(s.replace(marker, replacement))
+          PY
+
       - name: Build APK
         working-directory: project
         run: gradle assembleDebug
